@@ -84,20 +84,38 @@
   $("faq-list").innerHTML = C.faq.map(function (f) { return "<details><summary>" + esc(f.q) + "</summary><div class='answer'>" + f.a.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div></details>"; }).join("");
 
   (function survey() {
-    var url = (C.survey && C.survey.url || "").trim();
-    var valid = /^https:\/\/(docs\.google\.com\/forms\/|forms\.gle\/)/.test(url);
-    var left = "<div><p class='section-num'>07</p><h2>Anonymous interest survey</h2>" +
-      "<p>Tell us your current level and which topics you most want covered. It takes about two minutes.</p>" +
-      "<p class='assure'>The survey is anonymous. It does not ask for your name, roll number or email address.</p></div>";
-    var right;
-    if (valid) {
-      right = "<div class='survey-cta'><a class='btn btn-primary' href='" + esc(url) + "' target='_blank' rel='noopener noreferrer'>Open the survey</a><p class='assure'>Opens Google Forms in a new tab. This page itself sends nothing anywhere.</p></div>";
-    } else {
-      right = "<div class='survey-cta'><span class='btn btn-primary' aria-disabled='true'>Survey not open yet</span>" +
-        "<div class='config-note'><strong>Configuration needed.</strong> No survey link has been set. Organisers: paste the Google Form link into <code>survey.url</code> in <code>js/data.js</code>." +
-        (url ? " The current value is not a Google Forms link." : "") + "</div></div>";
-    }
-    $("survey-box").innerHTML = left + right;
+    $("survey-box").innerHTML = "<div class='survey-intro'><p class='section-num'>07</p><h2>Course feedback</h2>" +
+      "<p>Tell us how the course is going and which topics you would like covered.</p>" +
+      "<p class='assure'>Your feedback is sent securely through Web3Forms.</p></div>" +
+      "<form class='survey-form' id='survey-form' action='https://api.web3forms.com/submit' method='POST'>" +
+      "<input type='hidden' name='access_key' value=''>" +
+      "<label for='survey-name'>Name</label><input id='survey-name' type='text' name='name' autocomplete='name' required>" +
+      "<label for='survey-email'>Email</label><input id='survey-email' type='email' name='email' autocomplete='email' required>" +
+      "<fieldset class='rating-field'><legend>How would you rate the course? (1 = low, 5 = high)</legend><div class='rating-options'>" +
+      [1, 2, 3, 4, 5].map(function (n) { return "<label><input type='radio' name='rating' value='" + n + "' required><span>" + n + "</span></label>"; }).join("") +
+      "</div></fieldset><label for='survey-message'>Comments or topics you would like covered</label>" +
+      "<textarea id='survey-message' name='message' rows='4' required></textarea>" +
+      "<button class='btn btn-primary' type='submit'>Submit feedback</button>" +
+      "<p class='survey-status' id='survey-status' role='status' aria-live='polite'></p></form>";
+    var form = $("survey-form"), status = $("survey-status"), button = form.querySelector("button[type='submit']");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      button.disabled = true;
+      status.textContent = "Sending your feedback…";
+      fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+        .then(function (response) {
+          if (!response.ok) throw new Error("Submission failed");
+          return response.json();
+        })
+        .then(function (result) {
+          if (!result.success) throw new Error("Submission failed");
+          status.textContent = "Thanks — your feedback has been submitted.";
+          form.reset();
+        })
+        .catch(function () { status.textContent = "We couldn't confirm the submission. Please check the access key and try again."; })
+        .then(function () { button.disabled = false; });
+    });
   })();
 
   /* ============================================================ Visual Lab */

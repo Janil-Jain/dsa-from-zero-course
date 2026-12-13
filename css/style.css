@@ -403,11 +403,24 @@ pre.code .ln::before { counter-increment: ln; content: counter(ln); position: ab
 .faq .answer { padding: 0 0 1.1rem; color: var(--ink-2); max-width: 44rem; }
 .faq .answer p { margin: 0 0 0.6rem; }
 
-.survey { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: center; border: 1px solid var(--ink); padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--surface); }
+.survey { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 2rem; align-items: start; border: 1px solid var(--ink); padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--surface); }
 .survey h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
 .survey p { color: var(--ink-2); margin: 0.7rem 0 0; }
 .survey .assure { font-size: 0.9rem; color: var(--ink-3); }
-.survey-cta { display: flex; flex-direction: column; gap: 0.6rem; align-items: flex-start; }
+.survey-form { display: grid; gap: 0.55rem; }
+.survey-form > label, .rating-field legend { font-weight: 600; }
+.survey-form input[type="text"], .survey-form input[type="email"], .survey-form textarea { width: 100%; border: 1px solid var(--rule-2); border-radius: var(--radius); padding: 0.65rem 0.75rem; color: var(--ink); background: var(--paper); font: inherit; }
+.survey-form textarea { resize: vertical; }
+.survey-form .btn { justify-self: start; margin-top: 0.4rem; }
+.survey-form .btn:disabled { opacity: 0.65; cursor: wait; }
+.rating-field { border: 0; padding: 0; margin: 0.4rem 0; }
+.rating-options { display: flex; gap: 0.55rem; margin-top: 0.55rem; }
+.rating-options label { cursor: pointer; }
+.rating-options input { position: absolute; opacity: 0; }
+.rating-options span { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid var(--rule-2); border-radius: 50%; }
+.rating-options input:checked + span { background: var(--accent); color: white; border-color: var(--accent); }
+.rating-options input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+.survey-status { min-height: 1.5em; }
 .config-note { border: 1px dashed var(--accent); background: var(--accent-wash); padding: 0.8rem 1rem; font-size: 0.88rem; color: var(--ink); border-radius: var(--radius); }
 .config-note code { background: rgba(255,255,255,0.7); }
 

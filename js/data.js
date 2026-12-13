@@ -7,20 +7,6 @@ window.COURSE = {
   instructor: "Janil Jain",
   institution: "IIT Gandhinagar",
 
-  /* ------------------------------------------------------------------------
-     SURVEY CONFIGURATION
-     Paste the link to the anonymous Google Form here, for example
-       url: "https://forms.gle/AbCdEf123"
-     Leave it empty ("") until the form exists: the page then shows a clear
-     "not configured" notice instead of a broken button.
-     Before sharing the form, in Google Forms > Settings > Responses make sure
-     "Collect email addresses" is OFF and "Limit to 1 response" is OFF (that
-     option requires sign-in), and do not ask for names or roll numbers.
-     ------------------------------------------------------------------------ */
-  survey: {
-    url: ""
-  },
-
   method: [
     { name: "Intuition", text: "A familiar, everyday version of the problem." },
     { name: "Theory", text: "What the structure stores and what each operation guarantees." },

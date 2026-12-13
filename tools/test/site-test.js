@@ -156,7 +156,7 @@ if (shots) fs.mkdirSync(shots, { recursive: true });
 
   // survey + nav
   const surveyText = await page.textContent('#survey-box');
-  if (!/not open yet/i.test(surveyText)) problems.push('survey placeholder missing');
+  if (!/Submit feedback/i.test(surveyText) || !/name="rating"/.test(surveyText)) problems.push('survey form or rating missing');
   for (const href of ['#overview', '#curriculum', '#lab', '#outcomes']) {
     await page.click(`#site-nav a[href="${href}"]`);
     await page.waitForTimeout(150);

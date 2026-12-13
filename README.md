@@ -21,20 +21,9 @@ Then open `http://localhost:8000`.
 The site is static, so any static host works: GitHub Pages, Netlify, or a web server pointed at this folder.
 Upload `index.html`, `css/` and `js/`. Add `slides/` and `documentation/` if you want those downloadable too.
 
-### Set the survey link
+### Configure survey submissions
 
-The survey section shows a "not configured" notice until a Google Form link is set. In `js/data.js`:
-
-```js
-survey: {
-  url: "https://forms.gle/your-form-id"
-}
-```
-
-Only `docs.google.com/forms/...` and `forms.gle/...` links are accepted. Keep the form anonymous: in Google
-Forms → Settings → Responses, turn off *Collect email addresses* and *Limit to 1 response* (which requires
-sign-in), and do not ask for names or roll numbers. The website itself collects nothing; the button only
-opens the form in a new tab. That link is the site's only external dependency.
+The feedback form submits to Web3Forms. Add your access key to the hidden `access_key` input in the survey markup in `js/main.js` (search for `name='access_key'`). The form asks for name, email, a 1-5 rating and a message. It shows a confirmation only after Web3Forms reports a successful submission.
 
 ## What is here
 
