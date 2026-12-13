@@ -403,7 +403,15 @@ pre.code .ln::before { counter-increment: ln; content: counter(ln); position: ab
 .faq .answer { padding: 0 0 1.1rem; color: var(--ink-2); max-width: 44rem; }
 .faq .answer p { margin: 0 0 0.6rem; }
 
-.survey { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 2rem; align-items: start; border: 1px solid var(--ink); padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--surface); }
+.survey {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 2rem;
+  align-items: start;
+  border: 1px solid var(--ink);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--surface);
+}
 .survey h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
 .survey p { color: var(--ink-2); margin: 0.7rem 0 0; }
 .survey .assure { font-size: 0.9rem; color: var(--ink-3); }
