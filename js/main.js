@@ -88,7 +88,7 @@
       "<p>Tell us how the course is going and which topics you would like covered.</p>" +
       "<p class='assure'>Your feedback is sent securely through Web3Forms.</p></div>" +
       "<form class='survey-form' id='survey-form' action='https://api.web3forms.com/submit' method='POST'>" +
-      "<input type='hidden' name='access_key' value=''>" +
+      "<input type='hidden' name='d3a7f463-2f8b-45c3-b928-a5d8e46b5a8d' value=''>" +
       "<label for='survey-name'>Name</label><input id='survey-name' type='text' name='name' autocomplete='name' required>" +
       "<label for='survey-email'>Email</label><input id='survey-email' type='email' name='email' autocomplete='email' required>" +
       "<fieldset class='rating-field'><legend>How would you rate the course? (1 = low, 5 = high)</legend><div class='rating-options'>" +
