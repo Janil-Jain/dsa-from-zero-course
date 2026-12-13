@@ -1,0 +1,251 @@
+{
+ "complexity": {
+  "c": {
+   "loop": "/* O(n): the loop body runs n times */\nlong long sum_loop(int n) {\n    long long total = 0;\n    for (int i = 1; i <= n; i++) {\n        total += i;\n    }\n    return total;\n}",
+   "formula": "/* O(1): the same few operations, whatever n is */\nlong long sum_formula(int n) {\n    return (long long)n * (n + 1) / 2;\n}",
+   "pairs": "/* O(n^2): every pair (i, j) with i < j is visited once */\nlong long count_pairs(int n) {\n    long long pairs = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = i + 1; j < n; j++) {\n            pairs++;\n        }\n    }\n    return pairs;\n}"
+  },
+  "cpp": {
+   "loop": "// O(n): the loop body runs n times\nlong long sum_loop(int n) {\n    long long total = 0;\n    for (int i = 1; i <= n; i++) {\n        total += i;\n    }\n    return total;\n}",
+   "formula": "// O(1): the same few operations, whatever n is\nlong long sum_formula(int n) {\n    return (long long)n * (n + 1) / 2;\n}",
+   "pairs": "// O(n^2): every pair (i, j) with i < j is visited once\nlong long count_pairs(int n) {\n    long long pairs = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = i + 1; j < n; j++) {\n            pairs++;\n        }\n    }\n    return pairs;\n}"
+  },
+  "python": {
+   "loop": "# O(n): the loop body runs n times\ndef sum_loop(n):\n    total = 0\n    for i in range(1, n + 1):\n        total += i\n    return total",
+   "formula": "# O(1): the same few operations, whatever n is\ndef sum_formula(n):\n    return n * (n + 1) // 2",
+   "pairs": "# O(n^2): every pair (i, j) with i < j is visited once\ndef count_pairs(n):\n    pairs = 0\n    for i in range(n):\n        for j in range(i + 1, n):\n            pairs += 1\n    return pairs"
+  }
+ },
+ "arrays": {
+  "c": {
+   "insert": "/* Insert value at position index. Returns the new size. */\nint insert_at(int arr[], int size, int index, int value) {\n    for (int i = size; i > index; i--) {\n        arr[i] = arr[i - 1];          /* shift right, starting from the end */\n    }\n    arr[index] = value;\n    return size + 1;\n}",
+   "delete": "/* Delete the element at position index. Returns the new size. */\nint delete_at(int arr[], int size, int index) {\n    for (int i = index; i < size - 1; i++) {\n        arr[i] = arr[i + 1];          /* shift left to close the gap */\n    }\n    return size - 1;\n}",
+   "traverse": "int sum = 0;                                     /* traversal: O(n) */\nfor (int i = 0; i < size; i++) {\n    sum += arr[i];\n}"
+  },
+  "cpp": {
+   "insert": "// Written by hand to show the shifting. arr.insert(arr.begin() + index, value)\n// does the same work for you, so it is also O(n).\nvoid insert_at(vector<int>& arr, int index, int value) {\n    arr.push_back(0);                       // make room at the end\n    for (int i = (int)arr.size() - 1; i > index; i--) {\n        arr[i] = arr[i - 1];                // shift right, starting from the end\n    }\n    arr[index] = value;\n}",
+   "delete": "void delete_at(vector<int>& arr, int index) {\n    for (int i = index; i < (int)arr.size() - 1; i++) {\n        arr[i] = arr[i + 1];                // shift left to close the gap\n    }\n    arr.pop_back();                         // drop the now-duplicate last slot\n}",
+   "traverse": "int sum = 0;                                         // traversal: O(n)\nfor (int i = 0; i < (int)arr.size(); i++) {\n    sum += arr[i];\n}"
+  },
+  "python": {
+   "insert": "# Written by hand to show the shifting. arr.insert(index, value)\n# does the same work for you, so it is also O(n).\ndef insert_at(arr, index, value):\n    arr.append(None)                      # make room at the end\n    for i in range(len(arr) - 1, index, -1):\n        arr[i] = arr[i - 1]               # shift right, starting from the end\n    arr[index] = value",
+   "delete": "def delete_at(arr, index):\n    for i in range(index, len(arr) - 1):\n        arr[i] = arr[i + 1]               # shift left to close the gap\n    arr.pop()                             # drop the now-duplicate last slot",
+   "traverse": "total = 0                                 # traversal: O(n)\nfor i in range(len(arr)):\n    total += arr[i]"
+  }
+ },
+ "strings": {
+  "c": {
+   "count": "int count_char(const char s[], char target) {\n    int count = 0;\n    for (int i = 0; s[i] != '\\0'; i++) {   /* a C string ends with '\\0' */\n        if (s[i] == target) count++;\n    }\n    return count;\n}",
+   "palindrome": "int is_palindrome(const char s[]) {\n    int left = 0;\n    int right = (int)strlen(s) - 1;\n    while (left < right) {\n        if (s[left] != s[right]) return 0;\n        left++;\n        right--;\n    }\n    return 1;\n}",
+   "compare": "/* Negative if a comes first, 0 if equal, positive if b comes first */\nint compare_strings(const char a[], const char b[]) {\n    int i = 0;\n    while (a[i] != '\\0' && b[i] != '\\0') {\n        if (a[i] != b[i]) return a[i] - b[i];   /* first mismatch decides */\n        i++;\n    }\n    return a[i] - b[i];                         /* one string ended first */\n}"
+  },
+  "cpp": {
+   "count": "int count_char(const string& s, char target) {\n    int count = 0;\n    for (int i = 0; i < (int)s.size(); i++) {\n        if (s[i] == target) count++;\n    }\n    return count;\n}",
+   "palindrome": "bool is_palindrome(const string& s) {\n    int left = 0;\n    int right = (int)s.size() - 1;\n    while (left < right) {\n        if (s[left] != s[right]) return false;\n        left++;\n        right--;\n    }\n    return true;\n}",
+   "compare": "// Negative if a comes first, 0 if equal, positive if b comes first.\n// (std::string already supports a < b; this shows how it works.)\nint compare_strings(const string& a, const string& b) {\n    int i = 0;\n    while (i < (int)a.size() && i < (int)b.size()) {\n        if (a[i] != b[i]) return a[i] - b[i];   // first mismatch decides\n        i++;\n    }\n    return (int)a.size() - (int)b.size();       // the shorter one comes first\n}"
+  },
+  "python": {
+   "count": "def count_char(s, target):\n    count = 0\n    for i in range(len(s)):\n        if s[i] == target:\n            count += 1\n    return count",
+   "palindrome": "def is_palindrome(s):\n    left = 0\n    right = len(s) - 1\n    while left < right:\n        if s[left] != s[right]:\n            return False\n        left += 1\n        right -= 1\n    return True",
+   "compare": "# Negative if a comes first, 0 if equal, positive if b comes first.\n# (Python already supports a < b; this shows how it works.)\ndef compare_strings(a, b):\n    i = 0\n    while i < len(a) and i < len(b):\n        if a[i] != b[i]:\n            return ord(a[i]) - ord(b[i])  # first mismatch decides\n        i += 1\n    return len(a) - len(b)                # the shorter one comes first"
+  }
+ },
+ "frequency": {
+  "c": {
+   "count": "int freq[MAX_VALUE + 1] = {0};   /* freq[v] = how many times v appears */\nfor (int i = 0; i < n; i++) {\n    freq[arr[i]]++;\n}",
+   "duplicate": "int seen[MAX_VALUE + 1] = {0};   /* seen[v] is 1 once v has appeared */\nint duplicate = -1;\nfor (int i = 0; i < m; i++) {\n    if (seen[data[i]]) {\n        duplicate = data[i];\n        break;\n    }\n    seen[data[i]] = 1;\n}"
+  },
+  "cpp": {
+   "count": "unordered_map<int, int> freq;     // key: value, mapped: how many times\nfor (int x : arr) {\n    freq[x]++;                    // a missing key starts at 0\n}",
+   "duplicate": "unordered_set<int> seen;\nint duplicate = -1;\nfor (int x : data) {\n    if (seen.count(x)) {          // average O(1) membership test\n        duplicate = x;\n        break;\n    }\n    seen.insert(x);\n}"
+  },
+  "python": {
+   "count": "freq = {}                          # a dict is Python's hash map\nfor x in arr:\n    if x in freq:\n        freq[x] += 1\n    else:\n        freq[x] = 1                # first time we see x",
+   "duplicate": "seen = set()                       # a set stores keys only, no values\nduplicate = -1\nfor x in data:\n    if x in seen:                  # average O(1) membership test\n        duplicate = x\n        break\n    seen.add(x)"
+  }
+ },
+ "two_sum": {
+  "c": {
+   "main": "void two_sum(int arr[], int n, int target) {\n    for (int i = 0; i < n; i++) {\n        int need = target - arr[i];       /* the complement we are looking for */\n        int j = get(need);\n        if (j != -1) {\n            printf(\"Pair found: indices %d and %d (%d + %d = %d)\\n\",\n                   j, i, arr[j], arr[i], target);\n            return;\n        }\n        put(arr[i], i);                   /* remember this value and its index */\n    }\n    printf(\"No pair adds up to %d\\n\", target);\n}"
+  },
+  "cpp": {
+   "main": "void two_sum(const vector<int>& arr, int target) {\n    unordered_map<int, int> seen;          // value -> index where we saw it\n    for (int i = 0; i < (int)arr.size(); i++) {\n        int need = target - arr[i];        // the complement we are looking for\n        if (seen.count(need)) {\n            int j = seen[need];\n            cout << \"Pair found: indices \" << j << \" and \" << i << \" (\"\n                 << arr[j] << \" + \" << arr[i] << \" = \" << target << \")\\n\";\n            return;\n        }\n        seen[arr[i]] = i;                  // remember this value and its index\n    }\n    cout << \"No pair adds up to \" << target << \"\\n\";\n}"
+  },
+  "python": {
+   "main": "def two_sum(arr, target):\n    seen = {}                          # value -> index where we saw it\n    for i in range(len(arr)):\n        need = target - arr[i]         # the complement we are looking for\n        if need in seen:\n            j = seen[need]\n            print(f\"Pair found: indices {j} and {i} \"\n                  f\"({arr[j]} + {arr[i]} = {target})\")\n            return\n        seen[arr[i]] = i               # remember this value and its index\n    print(f\"No pair adds up to {target}\")"
+  }
+ },
+ "linear_search": {
+  "c": {
+   "main": "/* Returns the index of target, or -1 if it is not in the array. */\nint linear_search(int arr[], int n, int target) {\n    for (int i = 0; i < n; i++) {\n        if (arr[i] == target) {\n            return i;\n        }\n    }\n    return -1;\n}"
+  },
+  "cpp": {
+   "main": "// Returns the index of target, or -1 if it is not in the array.\nint linear_search(const vector<int>& arr, int target) {\n    for (int i = 0; i < (int)arr.size(); i++) {\n        if (arr[i] == target) {\n            return i;\n        }\n    }\n    return -1;\n}"
+  },
+  "python": {
+   "main": "# Returns the index of target, or -1 if it is not in the list.\ndef linear_search(arr, target):\n    for i in range(len(arr)):\n        if arr[i] == target:\n            return i\n    return -1"
+  }
+ },
+ "binary_search": {
+  "c": {
+   "main": "/* arr must be sorted in increasing order. Returns index or -1. */\nint binary_search(int arr[], int n, int target) {\n    int low = 0;\n    int high = n - 1;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;   /* avoids overflow of low + high */\n        if (arr[mid] == target) {\n            return mid;\n        } else if (arr[mid] < target) {\n            low = mid + 1;                  /* target can only be on the right */\n        } else {\n            high = mid - 1;                 /* target can only be on the left */\n        }\n    }\n    return -1;\n}"
+  },
+  "cpp": {
+   "main": "// arr must be sorted in increasing order. Returns index or -1.\nint binary_search(const vector<int>& arr, int target) {\n    int low = 0;\n    int high = (int)arr.size() - 1;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;   // avoids overflow of low + high\n        if (arr[mid] == target) {\n            return mid;\n        } else if (arr[mid] < target) {\n            low = mid + 1;                  // target can only be on the right\n        } else {\n            high = mid - 1;                 // target can only be on the left\n        }\n    }\n    return -1;\n}"
+  },
+  "python": {
+   "main": "# arr must be sorted in increasing order. Returns index or -1.\ndef binary_search(arr, target):\n    low = 0\n    high = len(arr) - 1\n    while low <= high:\n        mid = (low + high) // 2        # Python integers do not overflow\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            low = mid + 1              # target can only be on the right\n        else:\n            high = mid - 1             # target can only be on the left\n    return -1"
+  }
+ },
+ "bubble_sort": {
+  "c": {
+   "main": "void bubble_sort(int arr[], int n) {\n    for (int pass = 0; pass < n - 1; pass++) {\n        int swapped = 0;\n        /* after each pass the largest remaining value is in place,\n           so the inner loop can stop one position earlier */\n        for (int j = 0; j < n - 1 - pass; j++) {\n            if (arr[j] > arr[j + 1]) {\n                int temp = arr[j];\n                arr[j] = arr[j + 1];\n                arr[j + 1] = temp;\n                swapped = 1;\n            }\n        }\n        if (!swapped) break;   /* no swaps: already sorted */\n    }\n}"
+  },
+  "cpp": {
+   "main": "void bubble_sort(vector<int>& arr) {\n    int n = (int)arr.size();\n    for (int pass = 0; pass < n - 1; pass++) {\n        bool swapped = false;\n        // after each pass the largest remaining value is in place,\n        // so the inner loop can stop one position earlier\n        for (int j = 0; j < n - 1 - pass; j++) {\n            if (arr[j] > arr[j + 1]) {\n                swap(arr[j], arr[j + 1]);\n                swapped = true;\n            }\n        }\n        if (!swapped) break;   // no swaps: already sorted\n    }\n}"
+  },
+  "python": {
+   "main": "def bubble_sort(arr):\n    n = len(arr)\n    for p in range(n - 1):\n        swapped = False\n        # after each pass the largest remaining value is in place,\n        # so the inner loop can stop one position earlier\n        for j in range(n - 1 - p):\n            if arr[j] > arr[j + 1]:\n                arr[j], arr[j + 1] = arr[j + 1], arr[j]   # swap\n                swapped = True\n        if not swapped:\n            break                      # no swaps: already sorted"
+  }
+ },
+ "selection_sort": {
+  "c": {
+   "main": "void selection_sort(int arr[], int n) {\n    for (int i = 0; i < n - 1; i++) {\n        int min_index = i;                 /* assume the first unsorted is smallest */\n        for (int j = i + 1; j < n; j++) {\n            if (arr[j] < arr[min_index]) {\n                min_index = j;             /* found a smaller value */\n            }\n        }\n        if (min_index != i) {              /* one swap per pass at most */\n            int temp = arr[i];\n            arr[i] = arr[min_index];\n            arr[min_index] = temp;\n        }\n    }\n}"
+  },
+  "cpp": {
+   "main": "void selection_sort(vector<int>& arr) {\n    int n = (int)arr.size();\n    for (int i = 0; i < n - 1; i++) {\n        int min_index = i;                 // assume the first unsorted is smallest\n        for (int j = i + 1; j < n; j++) {\n            if (arr[j] < arr[min_index]) {\n                min_index = j;             // found a smaller value\n            }\n        }\n        if (min_index != i) {              // one swap per pass at most\n            swap(arr[i], arr[min_index]);\n        }\n    }\n}"
+  },
+  "python": {
+   "main": "def selection_sort(arr):\n    n = len(arr)\n    for i in range(n - 1):\n        min_index = i                  # assume the first unsorted is smallest\n        for j in range(i + 1, n):\n            if arr[j] < arr[min_index]:\n                min_index = j          # found a smaller value\n        if min_index != i:             # one swap per pass at most\n            arr[i], arr[min_index] = arr[min_index], arr[i]"
+  }
+ },
+ "insertion_sort": {
+  "c": {
+   "main": "void insertion_sort(int arr[], int n) {\n    for (int i = 1; i < n; i++) {\n        int key = arr[i];                  /* the element to insert */\n        int j = i - 1;\n        while (j >= 0 && arr[j] > key) {\n            arr[j + 1] = arr[j];           /* shift larger values right */\n            j--;\n        }\n        arr[j + 1] = key;                  /* drop key into the gap */\n    }\n}"
+  },
+  "cpp": {
+   "main": "void insertion_sort(vector<int>& arr) {\n    int n = (int)arr.size();\n    for (int i = 1; i < n; i++) {\n        int key = arr[i];                  // the element to insert\n        int j = i - 1;\n        while (j >= 0 && arr[j] > key) {\n            arr[j + 1] = arr[j];           // shift larger values right\n            j--;\n        }\n        arr[j + 1] = key;                  // drop key into the gap\n    }\n}"
+  },
+  "python": {
+   "main": "def insertion_sort(arr):\n    for i in range(1, len(arr)):\n        key = arr[i]                   # the element to insert\n        j = i - 1\n        while j >= 0 and arr[j] > key:\n            arr[j + 1] = arr[j]        # shift larger values right\n            j -= 1\n        arr[j + 1] = key               # drop key into the gap"
+  }
+ },
+ "merge_sort": {
+  "c": {
+   "merge": "/* Merge the sorted halves arr[left..mid] and arr[mid+1..right]. */\nvoid merge(int arr[], int temp[], int left, int mid, int right) {\n    int i = left;        /* next unused element of the left half  */\n    int j = mid + 1;     /* next unused element of the right half */\n    int k = left;        /* next free position in temp            */\n    while (i <= mid && j <= right) {\n        if (arr[i] <= arr[j]) {          /* <= keeps equal values in order */\n            temp[k] = arr[i];\n            i++;\n        } else {\n            temp[k] = arr[j];\n            j++;\n        }\n        k++;\n    }\n    while (i <= mid)   { temp[k] = arr[i]; i++; k++; }   /* leftovers */\n    while (j <= right) { temp[k] = arr[j]; j++; k++; }\n    for (k = left; k <= right; k++) {\n        arr[k] = temp[k];                /* copy the merged run back */\n    }\n}",
+   "sort": "void merge_sort(int arr[], int temp[], int left, int right) {\n    if (left >= right) return;           /* base case: 0 or 1 element */\n    int mid = left + (right - left) / 2;\n    merge_sort(arr, temp, left, mid);    /* sort the left half  */\n    merge_sort(arr, temp, mid + 1, right);  /* sort the right half */\n    merge(arr, temp, left, mid, right);  /* combine the two halves */\n}"
+  },
+  "cpp": {
+   "merge": "// Merge the sorted halves arr[left..mid] and arr[mid+1..right].\nvoid merge(vector<int>& arr, int left, int mid, int right) {\n    vector<int> temp;                      // extra space for the merged run\n    int i = left;                          // next unused element of the left half\n    int j = mid + 1;                       // next unused element of the right half\n    while (i <= mid && j <= right) {\n        if (arr[i] <= arr[j]) {            // <= keeps equal values in order\n            temp.push_back(arr[i]);\n            i++;\n        } else {\n            temp.push_back(arr[j]);\n            j++;\n        }\n    }\n    while (i <= mid)   { temp.push_back(arr[i]); i++; }   // leftovers\n    while (j <= right) { temp.push_back(arr[j]); j++; }\n    for (int k = 0; k < (int)temp.size(); k++) {\n        arr[left + k] = temp[k];           // copy the merged run back\n    }\n}",
+   "sort": "void merge_sort(vector<int>& arr, int left, int right) {\n    if (left >= right) return;             // base case: 0 or 1 element\n    int mid = left + (right - left) / 2;\n    merge_sort(arr, left, mid);            // sort the left half\n    merge_sort(arr, mid + 1, right);       // sort the right half\n    merge(arr, left, mid, right);          // combine the two halves\n}"
+  },
+  "python": {
+   "merge": "# Merge two sorted lists into one new sorted list.\ndef merge(left, right):\n    result = []\n    i = 0                              # next unused element of left\n    j = 0                              # next unused element of right\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:        # <= keeps equal values in order\n            result.append(left[i])\n            i += 1\n        else:\n            result.append(right[j])\n            j += 1\n    result.extend(left[i:])            # leftovers (at most one is non-empty)\n    result.extend(right[j:])\n    return result",
+   "sort": "def merge_sort(arr):\n    if len(arr) <= 1:                  # base case: 0 or 1 element\n        return arr\n    mid = len(arr) // 2\n    left = merge_sort(arr[:mid])       # sort the left half\n    right = merge_sort(arr[mid:])      # sort the right half\n    return merge(left, right)          # combine the two halves"
+  }
+ },
+ "recursion": {
+  "c": {
+   "factorial": "long long factorial(int n) {\n    if (n <= 1) return 1;              /* base case: stops the recursion */\n    return n * factorial(n - 1);       /* recursive case: a smaller problem */\n}",
+   "sum": "int sum_to_n(int n) {\n    if (n == 0) return 0;              /* base case */\n    return n + sum_to_n(n - 1);        /* recursive case */\n}"
+  },
+  "cpp": {
+   "factorial": "long long factorial(int n) {\n    if (n <= 1) return 1;              // base case: stops the recursion\n    return n * factorial(n - 1);       // recursive case: a smaller problem\n}",
+   "sum": "int sum_to_n(int n) {\n    if (n == 0) return 0;              // base case\n    return n + sum_to_n(n - 1);        // recursive case\n}"
+  },
+  "python": {
+   "factorial": "def factorial(n):\n    if n <= 1:                         # base case: stops the recursion\n        return 1\n    return n * factorial(n - 1)        # recursive case: a smaller problem",
+   "sum": "def sum_to_n(n):\n    if n == 0:                         # base case\n        return 0\n    return n + sum_to_n(n - 1)         # recursive case"
+  }
+ },
+ "backtracking": {
+  "c": {
+   "main": "int solve(int r, int c) {\n    if (r < 0 || c < 0 || r >= N || c >= N) return 0;   /* outside the grid */\n    if (maze[r][c] == '#' || on_path[r][c]) return 0;   /* wall or already used */\n\n    on_path[r][c] = 1;                    /* choose: step into this cell */\n    if (maze[r][c] == 'E') return 1;      /* reached the exit */\n\n    for (int d = 0; d < 4; d++) {         /* explore each direction */\n        if (solve(r + dr[d], c + dc[d])) return 1;\n    }\n\n    on_path[r][c] = 0;                    /* un-choose: dead end, step back */\n    return 0;\n}"
+  },
+  "cpp": {
+   "main": "bool solve(int r, int c) {\n    if (r < 0 || c < 0 || r >= N || c >= N) return false;  // outside the grid\n    if (maze[r][c] == '#' || on_path[r][c]) return false;  // wall or already used\n\n    on_path[r][c] = true;                 // choose: step into this cell\n    if (maze[r][c] == 'E') return true;   // reached the exit\n\n    for (int d = 0; d < 4; d++) {         // explore each direction\n        if (solve(r + dr[d], c + dc[d])) return true;\n    }\n\n    on_path[r][c] = false;                // un-choose: dead end, step back\n    return false;\n}"
+  },
+  "python": {
+   "main": "def solve(r, c):\n    if r < 0 or c < 0 or r >= N or c >= N:      # outside the grid\n        return False\n    if maze[r][c] == \"#\" or on_path[r][c]:      # wall or already used\n        return False\n\n    on_path[r][c] = True                        # choose: step into this cell\n    if maze[r][c] == \"E\":                       # reached the exit\n        return True\n\n    for dr, dc in DIRECTIONS:                   # explore each direction\n        if solve(r + dr, c + dc):\n            return True\n\n    on_path[r][c] = False                       # un-choose: dead end, step back\n    return False"
+  }
+ },
+ "linked_list": {
+  "c": {
+   "node": "/* A node stores a value and the ADDRESS of the next node. */\nstruct Node {\n    int data;\n    struct Node *next;   /* a pointer: NULL means \"no next node\" */\n};\n\nstruct Node *create_node(int value) {\n    struct Node *node = malloc(sizeof(struct Node));  /* ask for memory */\n    node->data = value;\n    node->next = NULL;\n    return node;\n}",
+   "print": "void print_list(struct Node *head) {\n    struct Node *current = head;\n    while (current != NULL) {             /* follow next pointers */\n        printf(\"%d -> \", current->data);\n        current = current->next;\n    }\n    printf(\"NULL\\n\");\n}",
+   "front": "/* Each function returns the (possibly new) head of the list. */\nstruct Node *insert_front(struct Node *head, int value) {\n    struct Node *node = create_node(value);\n    node->next = head;                    /* new node points at the old head */\n    return node;                          /* new node becomes the head */\n}",
+   "end": "struct Node *insert_end(struct Node *head, int value) {\n    struct Node *node = create_node(value);\n    if (head == NULL) return node;        /* empty list: node is the head */\n    struct Node *current = head;\n    while (current->next != NULL) {       /* walk to the last node */\n        current = current->next;\n    }\n    current->next = node;                 /* last node now points at node */\n    return head;\n}",
+   "delete": "struct Node *delete_value(struct Node *head, int value) {\n    if (head == NULL) return NULL;\n    if (head->data == value) {            /* deleting the first node */\n        struct Node *next = head->next;\n        free(head);\n        return next;\n    }\n    struct Node *prev = head;\n    while (prev->next != NULL && prev->next->data != value) {\n        prev = prev->next;\n    }\n    if (prev->next != NULL) {             /* found it: bypass and free */\n        struct Node *target = prev->next;\n        prev->next = target->next;\n        free(target);\n    }\n    return head;\n}"
+  },
+  "cpp": {
+   "node": "// A node stores a value and a POINTER (an address) to the next node.\nstruct Node {\n    int data;\n    Node* next;                            // nullptr means \"no next node\"\n    Node(int value) : data(value), next(nullptr) {}\n};",
+   "print": "void print_list(Node* head) {\n    Node* current = head;\n    while (current != nullptr) {           // follow next pointers\n        cout << current->data << \" -> \";\n        current = current->next;\n    }\n    cout << \"NULL\\n\";\n}",
+   "front": "// Each function returns the (possibly new) head of the list.\nNode* insert_front(Node* head, int value) {\n    Node* node = new Node(value);\n    node->next = head;                     // new node points at the old head\n    return node;                           // new node becomes the head\n}",
+   "end": "Node* insert_end(Node* head, int value) {\n    Node* node = new Node(value);\n    if (head == nullptr) return node;      // empty list: node is the head\n    Node* current = head;\n    while (current->next != nullptr) {     // walk to the last node\n        current = current->next;\n    }\n    current->next = node;                  // last node now points at node\n    return head;\n}",
+   "delete": "Node* delete_value(Node* head, int value) {\n    if (head == nullptr) return nullptr;\n    if (head->data == value) {             // deleting the first node\n        Node* next = head->next;\n        delete head;\n        return next;\n    }\n    Node* prev = head;\n    while (prev->next != nullptr && prev->next->data != value) {\n        prev = prev->next;\n    }\n    if (prev->next != nullptr) {           // found it: bypass and free\n        Node* target = prev->next;\n        prev->next = target->next;\n        delete target;\n    }\n    return head;\n}"
+  },
+  "python": {
+   "node": "# A node stores a value and a REFERENCE to the next node object.\nclass Node:\n    def __init__(self, data):\n        self.data = data\n        self.next = None               # None means \"no next node\"",
+   "print": "def print_list(head):\n    current = head\n    parts = []\n    while current is not None:         # follow next references\n        parts.append(f\"{current.data} -> \")\n        current = current.next\n    print(\"\".join(parts) + \"None\")",
+   "front": "# Each function returns the (possibly new) head of the list.\ndef insert_front(head, value):\n    node = Node(value)\n    node.next = head                   # new node refers to the old head\n    return node                        # new node becomes the head",
+   "end": "def insert_end(head, value):\n    node = Node(value)\n    if head is None:                   # empty list: node is the head\n        return node\n    current = head\n    while current.next is not None:    # walk to the last node\n        current = current.next\n    current.next = node                # last node now refers to node\n    return head",
+   "delete": "def delete_value(head, value):\n    if head is None:\n        return None\n    if head.data == value:             # deleting the first node\n        return head.next\n    prev = head\n    while prev.next is not None and prev.next.data != value:\n        prev = prev.next\n    if prev.next is not None:          # found it: bypass it\n        prev.next = prev.next.next     # Python frees unreachable nodes itself\n    return head"
+  }
+ },
+ "stack": {
+  "c": {
+   "main": "int items[CAPACITY];\nint top = -1;            /* index of the top element; -1 means empty */\n\nint is_empty(void) { return top == -1; }\nint is_full(void)  { return top == CAPACITY - 1; }\n\nvoid push(int value) {\n    if (is_full()) { printf(\"push %d: overflow, stack is full\\n\", value); return; }\n    top++;\n    items[top] = value;\n    printf(\"push %d\\n\", value);\n}\n\nvoid pop(void) {\n    if (is_empty()) { printf(\"pop: underflow, stack is empty\\n\"); return; }\n    printf(\"pop -> %d\\n\", items[top]);\n    top--;\n}\n\nvoid peek(void) {\n    if (is_empty()) { printf(\"peek: stack is empty\\n\"); return; }\n    printf(\"peek -> %d\\n\", items[top]);\n}"
+  },
+  "cpp": {
+   "main": "stack<int> st;\n\nvoid push(int value) {\n    st.push(value);\n    cout << \"push \" << value << \"\\n\";\n}\n\nvoid pop() {\n    if (st.empty()) { cout << \"pop: underflow, stack is empty\\n\"; return; }\n    cout << \"pop -> \" << st.top() << \"\\n\";\n    st.pop();\n}\n\nvoid peek() {\n    if (st.empty()) { cout << \"peek: stack is empty\\n\"; return; }\n    cout << \"peek -> \" << st.top() << \"\\n\";\n}"
+  },
+  "python": {
+   "main": "stack = []\n\n\ndef push(value):\n    stack.append(value)\n    print(f\"push {value}\")\n\n\ndef pop():\n    if not stack:\n        print(\"pop: underflow, stack is empty\")\n        return\n    print(f\"pop -> {stack.pop()}\")\n\n\ndef peek():\n    if not stack:\n        print(\"peek: stack is empty\")\n        return\n    print(f\"peek -> {stack[-1]}\")"
+  }
+ },
+ "queue": {
+  "c": {
+   "main": "/* A circular queue: front and rear wrap around to index 0. */\nint items[CAPACITY];\nint front = 0;           /* index of the first element */\nint count = 0;           /* number of elements stored */\n\nvoid enqueue(int value) {\n    if (count == CAPACITY) { printf(\"enqueue %d: overflow, queue is full\\n\", value); return; }\n    int rear = (front + count) % CAPACITY;   /* next free slot */\n    items[rear] = value;\n    count++;\n    printf(\"enqueue %d\\n\", value);\n}\n\nvoid dequeue(void) {\n    if (count == 0) { printf(\"dequeue: underflow, queue is empty\\n\"); return; }\n    printf(\"dequeue -> %d\\n\", items[front]);\n    front = (front + 1) % CAPACITY;\n    count--;\n}\n\nvoid peek_front(void) {\n    if (count == 0) { printf(\"front: queue is empty\\n\"); return; }\n    printf(\"front -> %d\\n\", items[front]);\n}"
+  },
+  "cpp": {
+   "main": "queue<int> q;\n\nvoid enqueue(int value) {\n    q.push(value);\n    cout << \"enqueue \" << value << \"\\n\";\n}\n\nvoid dequeue() {\n    if (q.empty()) { cout << \"dequeue: underflow, queue is empty\\n\"; return; }\n    cout << \"dequeue -> \" << q.front() << \"\\n\";\n    q.pop();\n}\n\nvoid peek_front() {\n    if (q.empty()) { cout << \"front: queue is empty\\n\"; return; }\n    cout << \"front -> \" << q.front() << \"\\n\";\n}"
+  },
+  "python": {
+   "main": "queue = deque()\n\n\ndef enqueue(value):\n    queue.append(value)                # add at the rear\n    print(f\"enqueue {value}\")\n\n\ndef dequeue():\n    if not queue:\n        print(\"dequeue: underflow, queue is empty\")\n        return\n    print(f\"dequeue -> {queue.popleft()}\")   # remove from the front\n\n\ndef peek_front():\n    if not queue:\n        print(\"front: queue is empty\")\n        return\n    print(f\"front -> {queue[0]}\")"
+  }
+ },
+ "bst": {
+  "c": {
+   "node": "struct Node {\n    int data;\n    struct Node *left;    /* subtree of smaller values */\n    struct Node *right;   /* subtree of larger values  */\n};\n\nstruct Node *create_node(int value) {\n    struct Node *node = malloc(sizeof(struct Node));\n    node->data = value;\n    node->left = NULL;\n    node->right = NULL;\n    return node;\n}",
+   "insert": "struct Node *insert(struct Node *root, int value) {\n    if (root == NULL) return create_node(value);   /* empty spot found */\n    if (value < root->data) {\n        root->left = insert(root->left, value);\n    } else if (value > root->data) {\n        root->right = insert(root->right, value);\n    }                                              /* duplicates ignored */\n    return root;\n}",
+   "search": "int search(struct Node *root, int value) {\n    while (root != NULL) {\n        if (value == root->data) return 1;\n        if (value < root->data) root = root->left;   /* go left  */\n        else root = root->right;                     /* go right */\n    }\n    return 0;\n}",
+   "traversals": "void inorder(struct Node *root) {      /* left, node, right */\n    if (root == NULL) return;\n    inorder(root->left);\n    printf(\"%d \", root->data);\n    inorder(root->right);\n}\n\nvoid preorder(struct Node *root) {     /* node, left, right */\n    if (root == NULL) return;\n    printf(\"%d \", root->data);\n    preorder(root->left);\n    preorder(root->right);\n}\n\nvoid postorder(struct Node *root) {    /* left, right, node */\n    if (root == NULL) return;\n    postorder(root->left);\n    postorder(root->right);\n    printf(\"%d \", root->data);\n}"
+  },
+  "cpp": {
+   "node": "struct Node {\n    int data;\n    Node* left;     // subtree of smaller values\n    Node* right;    // subtree of larger values\n    Node(int value) : data(value), left(nullptr), right(nullptr) {}\n};",
+   "insert": "Node* insert(Node* root, int value) {\n    if (root == nullptr) return new Node(value);   // empty spot found\n    if (value < root->data) {\n        root->left = insert(root->left, value);\n    } else if (value > root->data) {\n        root->right = insert(root->right, value);\n    }                                              // duplicates ignored\n    return root;\n}",
+   "search": "bool search(Node* root, int value) {\n    while (root != nullptr) {\n        if (value == root->data) return true;\n        if (value < root->data) root = root->left;   // go left\n        else root = root->right;                     // go right\n    }\n    return false;\n}",
+   "traversals": "void inorder(Node* root) {        // left, node, right\n    if (root == nullptr) return;\n    inorder(root->left);\n    cout << root->data << \" \";\n    inorder(root->right);\n}\n\nvoid preorder(Node* root) {       // node, left, right\n    if (root == nullptr) return;\n    cout << root->data << \" \";\n    preorder(root->left);\n    preorder(root->right);\n}\n\nvoid postorder(Node* root) {      // left, right, node\n    if (root == nullptr) return;\n    postorder(root->left);\n    postorder(root->right);\n    cout << root->data << \" \";\n}"
+  },
+  "python": {
+   "node": "class Node:\n    def __init__(self, data):\n        self.data = data\n        self.left = None               # subtree of smaller values\n        self.right = None              # subtree of larger values",
+   "insert": "def insert(root, value):\n    if root is None:                   # empty spot found\n        return Node(value)\n    if value < root.data:\n        root.left = insert(root.left, value)\n    elif value > root.data:\n        root.right = insert(root.right, value)\n    return root                        # duplicates ignored",
+   "search": "def search(root, value):\n    while root is not None:\n        if value == root.data:\n            return True\n        if value < root.data:\n            root = root.left           # go left\n        else:\n            root = root.right          # go right\n    return False",
+   "traversals": "def inorder(root, out):                # left, node, right\n    if root is None:\n        return\n    inorder(root.left, out)\n    out.append(root.data)\n    inorder(root.right, out)\n\n\ndef preorder(root, out):               # node, left, right\n    if root is None:\n        return\n    out.append(root.data)\n    preorder(root.left, out)\n    preorder(root.right, out)\n\n\ndef postorder(root, out):              # left, right, node\n    if root is None:\n        return\n    postorder(root.left, out)\n    postorder(root.right, out)\n    out.append(root.data)"
+  }
+ },
+ "first_unique": {
+  "c": {
+   "brute": "/* Basic approach: for every character, count it by scanning the whole\n   string again. Two nested loops: O(n^2) time. */\nint first_unique_brute(const char s[]) {\n    int n = (int)strlen(s);\n    for (int i = 0; i < n; i++) {\n        int count = 0;\n        for (int j = 0; j < n; j++) {\n            if (s[j] == s[i]) count++;\n        }\n        if (count == 1) return i;\n    }\n    return -1;\n}",
+   "better": "/* Improved approach: count every character once, then find the first\n   character whose count is 1. Two separate passes: O(n) time.\n   Assumes the string contains only lowercase letters a to z. */\nint first_unique(const char s[]) {\n    int count[26] = {0};\n    for (int i = 0; s[i] != '\\0'; i++) {\n        count[s[i] - 'a']++;              /* 'a' -> 0, 'b' -> 1, ... */\n    }\n    for (int i = 0; s[i] != '\\0'; i++) {\n        if (count[s[i] - 'a'] == 1) return i;\n    }\n    return -1;\n}"
+  },
+  "cpp": {
+   "brute": "// Basic approach: for every character, count it by scanning the whole\n// string again. Two nested loops: O(n^2) time.\nint first_unique_brute(const string& s) {\n    int n = (int)s.size();\n    for (int i = 0; i < n; i++) {\n        int count = 0;\n        for (int j = 0; j < n; j++) {\n            if (s[j] == s[i]) count++;\n        }\n        if (count == 1) return i;\n    }\n    return -1;\n}",
+   "better": "// Improved approach: count every character once, then find the first\n// character whose count is 1. Two separate passes: O(n) time.\nint first_unique(const string& s) {\n    unordered_map<char, int> count;\n    for (char ch : s) {\n        count[ch]++;\n    }\n    for (int i = 0; i < (int)s.size(); i++) {\n        if (count[s[i]] == 1) return i;\n    }\n    return -1;\n}"
+  },
+  "python": {
+   "brute": "# Basic approach: for every character, count it by scanning the whole\n# string again. Two nested loops: O(n^2) time.\ndef first_unique_brute(s):\n    for i in range(len(s)):\n        count = 0\n        for j in range(len(s)):\n            if s[j] == s[i]:\n                count += 1\n        if count == 1:\n            return i\n    return -1",
+   "better": "# Improved approach: count every character once, then find the first\n# character whose count is 1. Two separate passes: O(n) time.\ndef first_unique(s):\n    count = {}\n    for ch in s:\n        count[ch] = count.get(ch, 0) + 1\n    for i in range(len(s)):\n        if count[s[i]] == 1:\n            return i\n    return -1"
+  }
+ }
+}

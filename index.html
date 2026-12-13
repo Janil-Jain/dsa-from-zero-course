@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSA: From Zero to Understanding · IIT Gandhinagar</title>
+  <meta name="description" content="A ten-lecture student run course at IIT Gandhinagar on data structures and algorithms: intuition first, then theory, visualisation, pseudocode, C, C++ and Python, complexity and practice.">
+  <meta name="color-scheme" content="light">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#overview" aria-label="DSA: From Zero to Understanding, back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="28" height="28"><rect x="1" y="9" width="8" height="10" class="bm-a"/><rect x="10" y="9" width="8" height="10" class="bm-b"/><rect x="19" y="9" width="8" height="10" class="bm-c"/></svg>
+        </span>
+        <span class="brand-text">DSA <span class="brand-sub">From Zero to Understanding</span></span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="#overview">Overview</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#lab">Visual Lab</a>
+        <a href="#outcomes">Learning Outcomes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- A. Hero / Overview -->
+    <section id="overview" class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Student Run Course · IIT Gandhinagar</p>
+          <h1>DSA: From Zero to&nbsp;Understanding</h1>
+          <p class="lede">Understand the logic behind algorithms. Build the confidence to solve problems in any programming language.</p>
+          <dl class="facts">
+            <div><dt>10</dt><dd>lectures</dd></div>
+            <div><dt>10</dt><dd>hours</dd></div>
+            <div><dt>Beginner</dt><dd>friendly</dd></div>
+            <div><dt>C · C++ · Python</dt><dd>implementations</dd></div>
+          </dl>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#curriculum">See the syllabus</a>
+            <a class="btn btn-quiet" href="#lab">Open the Visual Lab</a>
+          </div>
+          <p class="hero-meta">Instructor: <strong id="instructor-name">Janil Jain</strong></p>
+        </div>
+        <figure class="hero-figure" aria-labelledby="hero-fig-cap">
+          <svg viewBox="0 0 420 290" role="img" aria-labelledby="hero-fig-title hero-fig-desc" class="hero-svg">
+            <title id="hero-fig-title">Binary search on a sorted array</title>
+            <desc id="hero-fig-desc">Three rows show the same sorted array of nine numbers while searching for 45. Each row compares the target with the middle of the remaining range and keeps only half, until 45 is found at index 7.</desc>
+          </svg>
+          <figcaption id="hero-fig-cap">Binary search for 45. Each comparison with the middle element discards half of what is left: 9 candidates, then 4, then 2. Lecture 4 explains why this only works on sorted data.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- C. Why -->
+    <section id="why" class="section">
+      <div class="wrap two-col">
+        <div>
+          <p class="section-num">01</p>
+          <h2>Why this course?</h2>
+        </div>
+        <div class="prose">
+          <p class="big">Many students learn DSA by memorising code. That works until a problem looks slightly different from the one they memorised.</p>
+          <p>In online assessments, placement interviews and university exams, problems are rarely the textbook version. What helps then is knowing <em>why</em> an algorithm works: what it keeps track of, what each step guarantees, and what it costs.</p>
+          <p>This course is about that understanding. It focuses on:</p>
+          <ul class="ticks">
+            <li><strong>Understanding</strong>: what each step does and why it is correct.</li>
+            <li><strong>Logical thinking</strong>: breaking a problem into smaller ones.</li>
+            <li><strong>Algorithmic reasoning</strong>: counting work, comparing approaches.</li>
+            <li><strong>Problem solving</strong>: a repeatable method for unfamiliar questions.</li>
+            <li><strong>Language-independent ideas</strong>: the theory never depends on a language. Code in C, C++ and Python comes after the idea is clear.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. Method -->
+    <section id="method" class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-num">02</p>
+          <h2>How every topic is taught</h2>
+          <p class="section-lede">Each algorithm follows the same seven stages, in this order. Every new data structure is built up from its basic parts and operations before any code appears.</p>
+        </div>
+        <ol class="flow" id="method-flow"></ol>
+      </div>
+    </section>
+
+    <!-- E. Curriculum -->
+    <section id="curriculum" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-num">03</p>
+          <h2>Curriculum</h2>
+          <p class="section-lede">Ten lectures of one hour each. Each lecture builds on the one before it, so the order matters.</p>
+        </div>
+        <ol class="syllabus" id="syllabus"></ol>
+      </div>
+    </section>
+
+    <!-- F. Visual Lab -->
+    <section id="lab" class="section section-lab">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-num">04</p>
+          <h2>Visual Lab</h2>
+          <p class="section-lede">Step through each data structure and algorithm one state at a time. Every step says what changed. Change the inputs, or open the code tab to see the same algorithm as pseudocode and in C, C++ or Python.</p>
+          <ul class="legend" aria-label="Colour key used in every diagram">
+            <li><span class="sw sw-current"></span>current element</li>
+            <li><span class="sw sw-compare"></span>compared or target</li>
+            <li><span class="sw sw-done"></span>finished or found</li>
+            <li><span class="sw sw-removed"></span>removed or dead end</li>
+            <li><span class="sw sw-neutral"></span>not yet touched</li>
+          </ul>
+        </div>
+
+        <div class="lab">
+          <nav class="lab-index" aria-label="Visualisations">
+            <label class="lab-select-label" for="lab-select">Choose a visualisation</label>
+            <select id="lab-select" class="lab-select"></select>
+            <ol id="lab-list" class="lab-list"></ol>
+          </nav>
+
+          <article class="lab-stage" id="lab-stage" aria-live="off">
+            <header class="stage-head">
+              <p class="stage-lecture" id="stage-lecture"></p>
+              <h3 id="stage-title"></h3>
+              <p class="stage-intro" id="stage-intro"></p>
+            </header>
+
+            <div class="tabs" role="tablist" aria-label="View">
+              <button role="tab" id="tab-visual" aria-controls="panel-visual" aria-selected="true">Visualise</button>
+              <button role="tab" id="tab-code" aria-controls="panel-code" aria-selected="false" tabindex="-1">Pseudocode and code</button>
+            </div>
+
+            <div role="tabpanel" id="panel-visual" aria-labelledby="tab-visual">
+              <form class="viz-inputs" id="viz-inputs" autocomplete="off"></form>
+              <p class="viz-error" id="viz-error" role="alert"></p>
+              <div class="canvas-wrap">
+                <svg id="viz-svg" class="viz-svg" role="img" aria-labelledby="viz-svg-title">
+                  <title id="viz-svg-title">Diagram</title>
+                  <defs>
+                    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrow-head"/></marker>
+                    <marker id="arrow-hl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrow-head-hl"/></marker>
+                    <marker id="arrow-done" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrow-head-done"/></marker>
+                  </defs>
+                  <g id="layer-back"></g>
+                  <g id="layer-items"></g>
+                  <g id="layer-front"></g>
+                </svg>
+                <div id="viz-html" class="viz-html" hidden></div>
+              </div>
+              <p class="scroll-hint" id="scroll-hint">Swipe the diagram sideways to see all of it.</p>
+              <div class="step-box">
+                <p class="step-count" id="step-count"></p>
+                <p class="step-text" id="step-text" aria-live="polite"></p>
+                <dl class="vars" id="step-vars"></dl>
+              </div>
+              <div class="controls" id="controls">
+                <button type="button" class="ctl" id="btn-reset" title="Back to the starting example">Reset</button>
+                <button type="button" class="ctl" id="btn-prev" title="Previous step (left arrow)">Previous</button>
+                <button type="button" class="ctl ctl-main" id="btn-play" title="Play or pause (space)">Play</button>
+                <button type="button" class="ctl" id="btn-next" title="Next step (right arrow)">Next</button>
+                <label class="speed">Speed
+                  <select id="speed">
+                    <option value="1800">Slow</option>
+                    <option value="1100" selected>Normal</option>
+                    <option value="650">Fast</option>
+                  </select>
+                </label>
+              </div>
+              <div class="viz-actions" id="viz-actions"></div>
+              <div class="viz-extra" id="viz-extra"></div>
+              <div class="viz-facts">
+                <section>
+                  <h4>Example</h4>
+                  <p id="viz-example"></p>
+                </section>
+                <section>
+                  <h4>Complexity</h4>
+                  <table class="cx" id="viz-complexity"></table>
+                  <p class="cx-note" id="viz-cx-note"></p>
+                </section>
+              </div>
+            </div>
+
+            <div role="tabpanel" id="panel-code" aria-labelledby="tab-code" hidden>
+              <div class="code-topics" id="code-topics"></div>
+              <div id="code-body"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- G. Outcomes -->
+    <section id="outcomes" class="section">
+      <div class="wrap two-col">
+        <div>
+          <p class="section-num">05</p>
+          <h2>Learning outcomes</h2>
+          <p class="section-lede">After the ten lectures, a student who attends and practises should be able to:</p>
+        </div>
+        <ol class="outcomes" id="outcomes-list"></ol>
+      </div>
+    </section>
+
+    <!-- H. FAQ -->
+    <section id="faq" class="section section-alt">
+      <div class="wrap two-col">
+        <div>
+          <p class="section-num">06</p>
+          <h2>Questions</h2>
+        </div>
+        <div class="faq" id="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- I. Survey -->
+    <section id="survey" class="section">
+      <div class="wrap">
+        <div class="survey" id="survey-box"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>DSA: From Zero to Understanding</strong> · A Student Run Course at IIT Gandhinagar · Instructor: Janil Jain</p>
+      <p class="muted">A static site with no trackers, fonts or scripts from other servers. It works offline once downloaded. Lecture slides and the code reference are in the project folder.</p>
+    </div>
+  </footer>
+
+  <noscript><p class="noscript">The curriculum, Visual Lab and code explorer need JavaScript. Everything runs locally in your browser; nothing is sent anywhere.</p></noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/code-data.js"></script>
+  <script src="js/visualizers.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
